@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Muhammad Mujtaba — Full Stack Developer</title>
+<title>Muhammad Mujtaba — Frontend & Full-Stack Developer</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600;700;800&display=swap');
 
@@ -15,6 +15,7 @@
   --ink:#0a1f33;
   --amber:#ffb454;
   --teal:#5eead4;
+  --violet:#c4b5fd;
   --muted:#8fb0c9;
   --font-display:'JetBrains Mono', monospace;
   --font-body:'Inter', sans-serif;
@@ -73,22 +74,22 @@ nav{
 }
 .logo .dot{width:8px;height:8px;background:var(--teal);border-radius:50%;box-shadow:0 0 8px var(--teal);animation:pulse 2s infinite;}
 @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.4;}}
-.nav-links{display:flex;gap:28px;list-style:none;}
+.nav-links{display:flex;gap:26px;list-style:none;}
 .nav-links a{
   color:var(--muted);text-decoration:none;font-size:13px;font-family:var(--font-display);
   letter-spacing:0.3px;transition:color 0.2s;position:relative;
 }
 .nav-links a:hover{color:var(--teal);}
 .nav-links a::before{content:attr(data-idx);color:var(--amber);margin-right:6px;font-size:11px;opacity:0.8;}
-@media (max-width:720px){.nav-links{display:none;}}
+@media (max-width:860px){.nav-links{display:none;}}
 
 /* ---------- HERO ---------- */
 .hero{
   min-height:100vh;display:flex;align-items:center;position:relative;z-index:1;
-  padding-top:90px;
+  padding-top:110px;padding-bottom:40px;
 }
 .hero-grid{
-  display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center;width:100%;
+  display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center;width:100%;
 }
 @media (max-width:900px){.hero-grid{grid-template-columns:1fr;}}
 
@@ -96,13 +97,13 @@ nav{
   font-family:var(--font-display);color:var(--teal);font-size:12px;letter-spacing:2px;
   text-transform:uppercase;margin-bottom:18px;opacity:0;
   animation:fadeUp 0.7s ease forwards 0.1s;
-  display:flex;align-items:center;gap:10px;
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
 }
 .eyebrow .line{width:32px;height:1px;background:var(--teal);}
 
 h1{
-  font-family:var(--font-display);font-weight:800;font-size:clamp(34px,5vw,58px);
-  line-height:1.08;letter-spacing:-1px;color:var(--paper);margin-bottom:20px;
+  font-family:var(--font-display);font-weight:800;font-size:clamp(32px,4.6vw,54px);
+  line-height:1.1;letter-spacing:-1px;color:var(--paper);margin-bottom:20px;
   opacity:0;animation:fadeUp 0.7s ease forwards 0.25s;
 }
 h1 .accent{color:var(--amber);}
@@ -113,7 +114,7 @@ h1 .cursor{
 @keyframes blink{50%{opacity:0;}}
 
 .hero-desc{
-  font-size:16px;line-height:1.7;color:var(--muted);max-width:480px;margin-bottom:32px;
+  font-size:16px;line-height:1.7;color:var(--muted);max-width:500px;margin-bottom:32px;
   opacity:0;animation:fadeUp 0.7s ease forwards 0.4s;
 }
 .hero-desc strong{color:var(--paper);font-weight:600;}
@@ -140,7 +141,7 @@ h1 .cursor{
 .stack-layer rect{transition:fill 0.3s, stroke 0.3s;}
 .stack-layer:hover rect{stroke:var(--teal);stroke-width:1.5;}
 .stack-label{font-family:'JetBrains Mono',monospace;font-size:11px;}
-.stack-draw{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 2.2s ease forwards 0.3s;}
+.stack-draw{stroke-dasharray:1700;stroke-dashoffset:1700;animation:draw 2.2s ease forwards 0.3s;}
 @keyframes draw{to{stroke-dashoffset:0;}}
 
 /* ---------- SECTION HEADERS ---------- */
@@ -163,10 +164,11 @@ h1 .cursor{
 .about-text strong{color:var(--paper);}
 .spec-sheet{
   border:1px solid var(--blueprint-line);background:rgba(18,49,83,0.4);padding:24px;border-radius:2px;
+  align-self:start;
 }
-.spec-row{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px dashed rgba(47,92,130,0.6);font-size:13px;font-family:var(--font-display);}
+.spec-row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px dashed rgba(47,92,130,0.6);font-size:13px;font-family:var(--font-display);}
 .spec-row:last-child{border-bottom:none;}
-.spec-row .k{color:var(--muted);}
+.spec-row .k{color:var(--muted);white-space:nowrap;}
 .spec-row .v{color:var(--teal);text-align:right;}
 
 /* ---------- SKILLS ---------- */
@@ -196,7 +198,10 @@ h1 .cursor{
   content:"";position:absolute;left:-32px;top:4px;width:9px;height:9px;border-radius:50%;
   background:var(--blueprint-deep);border:2px solid var(--amber);
 }
-.exp-item h3{font-family:var(--font-display);font-size:15px;color:var(--paper);margin-bottom:8px;}
+.exp-item .exp-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px 16px;margin-bottom:8px;}
+.exp-item h3{font-family:var(--font-display);font-size:15px;color:var(--paper);}
+.exp-item .exp-date{font-family:var(--font-display);font-size:11.5px;color:var(--amber);white-space:nowrap;}
+.exp-item .exp-org{font-family:var(--font-display);font-size:11.5px;color:var(--muted);display:block;margin-bottom:8px;}
 .exp-item p{color:var(--muted);font-size:14.5px;line-height:1.7;}
 
 /* ---------- PROJECTS ---------- */
@@ -215,7 +220,7 @@ h1 .cursor{
 .project-stack{display:flex;flex-wrap:wrap;gap:6px;}
 .project-stack span{font-size:11px;font-family:var(--font-display);color:var(--teal);border:1px solid rgba(94,234,212,0.3);padding:3px 8px;border-radius:2px;}
 
-/* ---------- EDUCATION / CERTS ---------- */
+/* ---------- EDUCATION / TRAINING ---------- */
 .two-col{display:grid;grid-template-columns:1fr 1fr;gap:56px;}
 @media (max-width:800px){.two-col{grid-template-columns:1fr;}}
 .edu-item{border-left:2px solid var(--blueprint-line);padding-left:18px;margin-bottom:22px;}
@@ -224,6 +229,7 @@ h1 .cursor{
 .cert-item{display:flex;gap:12px;margin-bottom:16px;align-items:flex-start;}
 .cert-item .check{color:var(--teal);font-family:var(--font-display);font-size:13px;margin-top:2px;}
 .cert-item p{font-size:14px;color:var(--muted);line-height:1.6;}
+.col-label{font-family:var(--font-display);font-size:11.5px;color:var(--amber);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:20px;display:block;}
 
 /* ---------- CONTACT / FOOTER ---------- */
 footer{
@@ -260,12 +266,13 @@ footer p{color:var(--muted);max-width:440px;margin:0 auto 32px;line-height:1.7;}
 <section class="hero">
   <div class="container hero-grid">
     <div>
-      <div class="eyebrow"><span class="line"></span> Lahore, Pakistan · Available for Internships</div>
+      <div class="eyebrow"><span class="line"></span> Lahore, Pakistan · Open to Full-Time &amp; Internship Roles</div>
       <h1>Building the full<br>stack, layer by<br><span class="accent">layer.</span><span class="cursor"></span></h1>
       <p class="hero-desc">
-        I'm <strong>Muhammad Mujtaba</strong>, a Computer Science student who designs
-        the database up, wires the API in between, and finishes the interface on top —
-        using the <strong>MERN stack</strong>, C++, and a growing interest in <strong>AI/ML</strong>.
+        I'm <strong>Muhammad Mujtaba</strong>, a Computer Science graduate who builds
+        full-stack web apps with <strong>React.js, Next.js, TypeScript, Node.js,
+        and Supabase/PostgreSQL</strong> — and applies <strong>AI/ML</strong> to real
+        problems through TF-IDF classification, OCR pipelines, and chatbot development.
       </p>
       <div class="hero-cta">
         <a href="#projects" class="btn btn-primary">View Projects →</a>
@@ -274,38 +281,47 @@ footer p{color:var(--muted);max-width:440px;margin:0 auto 32px;line-height:1.7;}
     </div>
 
     <div class="stack-wrap">
-      <svg class="stack-diagram" viewBox="0 0 420 380" xmlns="http://www.w3.org/2000/svg">
+      <svg class="stack-diagram" viewBox="0 0 420 470" xmlns="http://www.w3.org/2000/svg">
         <!-- blueprint frame -->
-        <rect x="4" y="4" width="412" height="372" fill="none" stroke="#2f5c82" stroke-width="1" class="stack-draw"/>
+        <rect x="4" y="4" width="412" height="462" fill="none" stroke="#2f5c82" stroke-width="1" class="stack-draw"/>
         <text x="18" y="26" class="stack-label" fill="#8fb0c9">FIG. 01 — SYSTEM STACK</text>
 
+        <!-- AI / ML layer -->
+        <g class="stack-layer" transform="translate(30,46)">
+          <rect x="0" y="0" width="360" height="74" fill="rgba(196,181,253,0.07)" stroke="#c4b5fd" stroke-width="1"/>
+          <text x="16" y="24" class="stack-label" fill="#c4b5fd">AI / ML</text>
+          <text x="16" y="44" class="stack-label" fill="#eaf2f8" font-size="10">TF-IDF · Sentiment Analysis · OCR</text>
+          <text x="16" y="60" class="stack-label" fill="#8fb0c9" font-size="9">Chatbot dev · Data analysis</text>
+        </g>
+
         <!-- Frontend layer -->
-        <g class="stack-layer" transform="translate(30,60)">
-          <rect x="0" y="0" width="360" height="80" fill="rgba(94,234,212,0.06)" stroke="#5eead4" stroke-width="1"/>
-          <text x="16" y="26" class="stack-label" fill="#5eead4">FRONTEND</text>
-          <text x="16" y="46" class="stack-label" fill="#eaf2f8" font-size="10">React.js · HTML · CSS · JavaScript</text>
-          <text x="16" y="64" class="stack-label" fill="#8fb0c9" font-size="9">Responsive UI · Component architecture</text>
+        <g class="stack-layer" transform="translate(30,136)">
+          <rect x="0" y="0" width="360" height="74" fill="rgba(94,234,212,0.06)" stroke="#5eead4" stroke-width="1"/>
+          <text x="16" y="24" class="stack-label" fill="#5eead4">FRONTEND</text>
+          <text x="16" y="44" class="stack-label" fill="#eaf2f8" font-size="10">React.js · Next.js · TypeScript</text>
+          <text x="16" y="60" class="stack-label" fill="#8fb0c9" font-size="9">Tailwind CSS · Responsive design</text>
         </g>
 
         <!-- Backend layer -->
-        <g class="stack-layer" transform="translate(30,160)">
-          <rect x="0" y="0" width="360" height="80" fill="rgba(255,180,84,0.06)" stroke="#ffb454" stroke-width="1"/>
-          <text x="16" y="26" class="stack-label" fill="#ffb454">BACKEND</text>
-          <text x="16" y="46" class="stack-label" fill="#eaf2f8" font-size="10">Node.js · Express · REST APIs</text>
-          <text x="16" y="64" class="stack-label" fill="#8fb0c9" font-size="9">Auth systems · Third-party integrations</text>
+        <g class="stack-layer" transform="translate(30,226)">
+          <rect x="0" y="0" width="360" height="74" fill="rgba(255,180,84,0.06)" stroke="#ffb454" stroke-width="1"/>
+          <text x="16" y="24" class="stack-label" fill="#ffb454">BACKEND</text>
+          <text x="16" y="44" class="stack-label" fill="#eaf2f8" font-size="10">Node.js · Express · Next.js API Routes</text>
+          <text x="16" y="60" class="stack-label" fill="#8fb0c9" font-size="9">REST APIs · JWT &amp; session auth</text>
         </g>
 
         <!-- Database layer -->
-        <g class="stack-layer" transform="translate(30,260)">
-          <rect x="0" y="0" width="360" height="80" fill="rgba(234,242,248,0.05)" stroke="#eaf2f8" stroke-width="1"/>
-          <text x="16" y="26" class="stack-label" fill="#eaf2f8">DATABASE</text>
-          <text x="16" y="46" class="stack-label" fill="#eaf2f8" font-size="10">MongoDB · PostgreSQL</text>
-          <text x="16" y="64" class="stack-label" fill="#8fb0c9" font-size="9">Schema design · Query optimization</text>
+        <g class="stack-layer" transform="translate(30,316)">
+          <rect x="0" y="0" width="360" height="74" fill="rgba(234,242,248,0.05)" stroke="#eaf2f8" stroke-width="1"/>
+          <text x="16" y="24" class="stack-label" fill="#eaf2f8">DATABASE</text>
+          <text x="16" y="44" class="stack-label" fill="#eaf2f8" font-size="10">Supabase / PostgreSQL · MongoDB · MySQL</text>
+          <text x="16" y="60" class="stack-label" fill="#8fb0c9" font-size="9">Schema design · Auth &amp; session handling</text>
         </g>
 
         <!-- connecting leader lines -->
-        <line x1="30" y1="140" x2="30" y2="160" stroke="#2f5c82" stroke-width="1"/>
-        <line x1="30" y1="240" x2="30" y2="260" stroke="#2f5c82" stroke-width="1"/>
+        <line x1="30" y1="120" x2="30" y2="136" stroke="#2f5c82" stroke-width="1"/>
+        <line x1="30" y1="210" x2="30" y2="226" stroke="#2f5c82" stroke-width="1"/>
+        <line x1="30" y1="300" x2="30" y2="316" stroke="#2f5c82" stroke-width="1"/>
       </svg>
     </div>
   </div>
@@ -320,22 +336,25 @@ footer p{color:var(--muted);max-width:440px;margin:0 auto 32px;line-height:1.7;}
     </div>
     <div class="about-grid">
       <div class="about-text reveal">
-        <p>I'm a final-year <strong>BS Computer Science</strong> student at the University of Lahore, motivated by
-        how much can be built once you understand a system end to end — from the shape of a database schema,
-        to the logic behind an API, to the pixels a user actually touches.</p>
-        <p>Most of what I know comes from doing: building full-stack apps with <strong>React, Node.js, and MongoDB</strong>,
-        practicing <strong>Object-Oriented Programming and Data Structures</strong> in C++, and steadily
-        teaching myself the fundamentals of <strong>Artificial Intelligence and Machine Learning</strong> on the side.</p>
-        <p>Right now I'm looking for an <strong>internship or entry-level role</strong> where I can put that
-        foundation to work on real problems, alongside people who'll teach me to build it better.</p>
+        <p>I'm a <strong>Computer Science graduate</strong> from the University of Lahore with hands-on
+        experience in full-stack web development and practical AI/ML experimentation — motivated by
+        understanding a system end to end, from database schema to API logic to the interface a user
+        actually touches.</p>
+        <p>My core stack is <strong>React.js, Next.js, TypeScript, Node.js, and Supabase/PostgreSQL</strong>,
+        built through projects like a role-based graveyard management platform and a MERN chatbot. Alongside
+        that, I've worked hands-on with <strong>AI/ML</strong> — TF-IDF text classification, sentiment
+        analysis, OCR pipelines (with and without LLMs), and practical cloud-lab exercises through
+        Huawei/NAVTTC training.</p>
+        <p>I'm now looking for a <strong>full-time or internship role</strong> where I can apply that
+        foundation to real products, alongside people who'll push me to build it better.</p>
       </div>
       <div class="spec-sheet reveal">
         <div class="spec-row"><span class="k">STATUS</span><span class="v">Open to work</span></div>
-        <div class="spec-row"><span class="k">FOCUS</span><span class="v">Full Stack (MERN)</span></div>
-        <div class="spec-row"><span class="k">LANGUAGES</span><span class="v">C, C++, JavaScript</span></div>
+        <div class="spec-row"><span class="k">FOCUS</span><span class="v">Full Stack + AI/ML</span></div>
+        <div class="spec-row"><span class="k">CORE STACK</span><span class="v">React, Next.js, Node.js</span></div>
         <div class="spec-row"><span class="k">LOCATION</span><span class="v">Lahore, Pakistan</span></div>
         <div class="spec-row"><span class="k">EDUCATION</span><span class="v">BSCS — 2026</span></div>
-        <div class="spec-row"><span class="k">INTEREST</span><span class="v">AI / ML</span></div>
+        <div class="spec-row"><span class="k">LANGUAGES</span><span class="v">English, Urdu, Punjabi</span></div>
       </div>
     </div>
   </div>
@@ -351,27 +370,35 @@ footer p{color:var(--muted);max-width:440px;margin:0 auto 32px;line-height:1.7;}
     <div class="skills-grid">
       <div class="skill-card reveal">
         <h3>Programming Languages</h3>
-        <div class="skill-tags"><span>C</span><span>C++</span><span>JavaScript</span></div>
+        <div class="skill-tags"><span>JavaScript</span><span>TypeScript</span><span>C++</span><span>Python</span><span>SQL</span><span>Java</span></div>
       </div>
       <div class="skill-card reveal">
         <h3>Frontend Development</h3>
-        <div class="skill-tags"><span>React</span><span>HTML</span><span>CSS</span></div>
+        <div class="skill-tags"><span>React.js</span><span>Next.js</span><span>HTML5</span><span>CSS3</span><span>Tailwind CSS</span></div>
       </div>
       <div class="skill-card reveal">
-        <h3>Backend Development</h3>
-        <div class="skill-tags"><span>Node.js</span><span>REST APIs</span></div>
+        <h3>Backend & APIs</h3>
+        <div class="skill-tags"><span>Node.js</span><span>Express.js</span><span>REST APIs</span><span>Next.js API Routes</span></div>
       </div>
       <div class="skill-card reveal">
-        <h3>Core Concepts</h3>
-        <div class="skill-tags"><span>OOP</span><span>Data Structures</span><span>Problem Solving</span></div>
+        <h3>Databases & Auth</h3>
+        <div class="skill-tags"><span>Supabase / PostgreSQL</span><span>MongoDB</span><span>MySQL</span><span>JWT & Sessions</span></div>
       </div>
       <div class="skill-card reveal">
-        <h3>Tools</h3>
-        <div class="skill-tags"><span>Git</span><span>GitHub</span></div>
+        <h3>AI & Machine Learning</h3>
+        <div class="skill-tags"><span>TF-IDF</span><span>Sentiment Analysis</span><span>OCR (LLM-assisted)</span><span>Chatbot Dev</span><span>Data Analysis</span></div>
       </div>
       <div class="skill-card reveal">
-        <h3>Areas of Interest</h3>
-        <div class="skill-tags"><span>Artificial Intelligence</span><span>Machine Learning</span></div>
+        <h3>Cloud & Dev Tools</h3>
+        <div class="skill-tags"><span>Huawei Cloud Lab</span><span>Git</span><span>GitHub</span><span>VS Code</span><span>Postman</span><span>npm</span></div>
+      </div>
+      <div class="skill-card reveal">
+        <h3>Soft Skills</h3>
+        <div class="skill-tags"><span>Problem Solving</span><span>Communication</span><span>Teamwork</span><span>Time Management</span><span>Adaptability</span></div>
+      </div>
+      <div class="skill-card reveal">
+        <h3>Languages</h3>
+        <div class="skill-tags"><span>English</span><span>Urdu</span><span>Punjabi</span></div>
       </div>
     </div>
   </div>
@@ -382,30 +409,45 @@ footer p{color:var(--muted);max-width:440px;margin:0 auto 32px;line-height:1.7;}
   <div class="container">
     <div class="section-head reveal">
       <div class="section-eyebrow"><span class="num">03 /</span> Experience</div>
-      <div class="section-title">Hands-On Practice</div>
+      <div class="section-title">Work & Practical Training</div>
     </div>
     <div class="exp-list">
       <div class="exp-item reveal">
-        <h3>Full Stack Development</h3>
-        <p>Developed and maintained web applications using React, Node.js, and MongoDB — covering both the
-        interface layer and the server logic behind it.</p>
+        <div class="exp-head">
+          <h3>AI/ML & Cloud Lab Trainee</h3>
+          <span class="exp-date">Huawei Cloud Lab / NAVTTC Training</span>
+        </div>
+        <p>Completed hands-on Huawei Cloud lab exercises as part of NAVTTC training, following guided
+        cloud-platform workflows. Practised using AI tools and models for experimentation and development
+        support, and applied ML concepts in a text-classification project using TF-IDF feature extraction
+        and sentiment analysis.</p>
       </div>
       <div class="exp-item reveal">
-        <h3>API Development</h3>
-        <p>Built RESTful APIs and integrated third-party services to extend application functionality.</p>
+        <div class="exp-head">
+          <h3>Backend Developer</h3>
+          <span class="exp-date">2023</span>
+        </div>
+        <span class="exp-org">Self-Projects / Online Learning</span>
+        <p>Developed backend logic and modules using C++, applying Data Structures and Algorithms to
+        solve programming problems.</p>
       </div>
       <div class="exp-item reveal">
-        <h3>Database Management</h3>
-        <p>Designed and optimized database schemas using MongoDB and PostgreSQL.</p>
+        <div class="exp-head">
+          <h3>Data Entry & Office Tools Assistant</h3>
+          <span class="exp-date">2022 – 2023</span>
+        </div>
+        <span class="exp-org">Freelance / Remote</span>
+        <p>Managed spreadsheets, reports, and structured records with close attention to accuracy
+        and organization.</p>
       </div>
       <div class="exp-item reveal">
-        <h3>UI/UX Implementation</h3>
-        <p>Created responsive, user-friendly interfaces following modern React patterns.</p>
-      </div>
-      <div class="exp-item reveal">
-        <h3>Academic & Self-Directed Projects</h3>
-        <p>Applied frontend and backend development, database handling, API integration, and responsive
-        design across university coursework and independent learning.</p>
+        <div class="exp-head">
+          <h3>Frontend & Java Developer Trainee</h3>
+          <span class="exp-date">2021 – 2022</span>
+        </div>
+        <span class="exp-org">Self-Projects / Academic</span>
+        <p>Built basic web pages using HTML, CSS, and JavaScript, and practised object-oriented
+        programming concepts in Java.</p>
       </div>
     </div>
   </div>
@@ -422,63 +464,86 @@ footer p{color:var(--muted);max-width:440px;margin:0 auto 32px;line-height:1.7;}
       <div class="project-card reveal">
         <span class="project-tag">Final Year Project</span>
         <h3>Graveyard Management System</h3>
-        <p>A full-stack MERN application for managing burial records — grave record management, user
-        authentication, search functionality, and an admin dashboard.</p>
+        <p>A full-stack platform for digitizing graveyard administration — burial records, plot
+        allocation, and maintenance workflows, with role-based access for Admin, Staff, and Family users,
+        dashboards, search &amp; filtering, interactive maps, and reporting.</p>
+        <div class="project-stack"><span>Next.js</span><span>TypeScript</span><span>Supabase</span><span>Tailwind CSS</span></div>
+      </div>
+      <div class="project-card reveal">
+        <span class="project-tag">AI / Web</span>
+        <h3>MERN Stack Chatbot Application</h3>
+        <p>A conversational chatbot application with a REST API handling chat requests and responses,
+        and a React-based interface for real-time conversation flow.</p>
         <div class="project-stack"><span>MongoDB</span><span>Express</span><span>React</span><span>Node.js</span></div>
+      </div>
+      <div class="project-card reveal">
+        <span class="project-tag">AI / ML</span>
+        <h3>OCR Model — With and Without LLM</h3>
+        <p>Built two OCR approaches for extracting text from images and documents — a traditional
+        pipeline and an LLM-assisted workflow — and compared accuracy and output quality between them.</p>
+        <div class="project-stack"><span>OCR</span><span>LLM Integration</span><span>Python</span></div>
+      </div>
+      <div class="project-card reveal">
+        <span class="project-tag">AI / ML</span>
+        <h3>Sentiment Analysis — TF-IDF</h3>
+        <p>A text sentiment-classification project using TF-IDF to convert text into numerical features,
+        covering preprocessing, feature extraction, model training, and evaluation.</p>
+        <div class="project-stack"><span>TF-IDF</span><span>Python</span><span>Classification</span></div>
+      </div>
+      <div class="project-card reveal">
+        <span class="project-tag">Data</span>
+        <h3>Data Analysis Project</h3>
+        <p>Performed data cleaning, exploration, and analysis on structured datasets using Python-based
+        tools to generate insights and visualizations supporting data-driven conclusions.</p>
+        <div class="project-stack"><span>Python</span><span>Data Analysis</span><span>Visualization</span></div>
+      </div>
+      <div class="project-card reveal">
+        <span class="project-tag">Web</span>
+        <h3>MERN Stack To-Do Application</h3>
+        <p>A task-management application with create, edit, complete, and delete functionality, using a
+        React frontend and a REST API with database persistence.</p>
+        <div class="project-stack"><span>React</span><span>Node.js</span><span>REST API</span></div>
       </div>
       <div class="project-card reveal">
         <span class="project-tag">Web</span>
         <h3>Personal Portfolio Website</h3>
-        <p>A responsive personal site built with React.js and Node.js to showcase projects, skills,
+        <p>A responsive portfolio site built with React.js to showcase projects, technical skills,
         and academic background with a clean, component-based structure.</p>
-        <div class="project-stack"><span>React</span><span>Node.js</span></div>
-      </div>
-      <div class="project-card reveal">
-        <span class="project-tag">Systems</span>
-        <h3>C++ Console Management System</h3>
-        <p>A console-based management system built with OOP principles, file handling, and modular
-        programming for efficient data management.</p>
-        <div class="project-stack"><span>C++</span><span>OOP</span><span>File Handling</span></div>
-      </div>
-      <div class="project-card reveal">
-        <span class="project-tag">Web</span>
-        <h3>To-Do List Applications</h3>
-        <p>Multiple task-management apps exploring creation, editing, deletion, local storage, and
-        responsive UI patterns.</p>
-        <div class="project-stack"><span>JavaScript</span><span>React</span></div>
+        <div class="project-stack"><span>React.js</span></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- EDUCATION & CERTS -->
+<!-- EDUCATION & TRAINING -->
 <section class="section" id="education">
   <div class="container">
     <div class="section-head reveal">
       <div class="section-eyebrow"><span class="num">05 /</span> Education</div>
-      <div class="section-title">Background & Certifications</div>
+      <div class="section-title">Background & Training</div>
     </div>
     <div class="two-col">
       <div class="reveal">
+        <span class="col-label">Education</span>
         <div class="edu-item">
-          <h4>BS Computer Science</h4>
-          <span>University of Lahore · Graduating 2026</span>
+          <h4>Bachelor of Computer Science</h4>
+          <span>University of Lahore · 2022 – 2026 (Present)</span>
         </div>
         <div class="edu-item">
           <h4>Intermediate</h4>
-          <span>Government College Township · 2020–2022</span>
+          <span>Government College Township · 2020 – 2022</span>
         </div>
         <div class="edu-item">
           <h4>Matriculation</h4>
-          <span>Divisional Public School · 2020</span>
+          <span>DPS · 2018 – 2020</span>
         </div>
       </div>
       <div class="reveal">
-        <div class="cert-item"><span class="check">✓</span><p>Web Development with React and Node.js — Online Learning</p></div>
-        <div class="cert-item"><span class="check">✓</span><p>JavaScript Fundamentals — Online Course</p></div>
-        <div class="cert-item"><span class="check">✓</span><p>Introduction to MERN Stack Development — Online Course</p></div>
-        <div class="cert-item"><span class="check">✓</span><p>C++ Programming & Object-Oriented Programming — Online Learning</p></div>
-        <div class="cert-item"><span class="check">✓</span><p>Artificial Intelligence & Machine Learning Fundamentals — Self Learning</p></div>
+        <span class="col-label">Training & Focus Areas</span>
+        <div class="cert-item"><span class="check">✓</span><p>Huawei Cloud Lab Training (NAVTTC) — guided cloud-platform workflows and practical lab exercises</p></div>
+        <div class="cert-item"><span class="check">✓</span><p>AI/ML practical experimentation — TF-IDF classification, OCR pipelines, chatbot development</p></div>
+        <div class="cert-item"><span class="check">✓</span><p>Full-stack development with Next.js, TypeScript & Supabase/PostgreSQL</p></div>
+        <div class="cert-item"><span class="check">✓</span><p>Data analysis & visualization using Python-based tools</p></div>
       </div>
     </div>
   </div>
@@ -488,11 +553,12 @@ footer p{color:var(--muted);max-width:440px;margin:0 auto 32px;line-height:1.7;}
 <footer id="contact">
   <div class="container">
     <h2>Let's build something<br><span>together.</span></h2>
-    <p>Open to internship and entry-level opportunities in full-stack or backend development. Reach out — I reply fast.</p>
+    <p>Open to full-time and internship opportunities in full-stack development or applied AI/ML. Reach out — I reply fast.</p>
     <div class="contact-links">
       <a href="mailto:muj347@gmail.com" class="btn btn-primary">✉ muj347@gmail.com</a>
-      <a href="tel:+923279401671" class="btn btn-outline">📞 +92 327 9401671</a>
+      <a href="tel:+923279401671" class="btn btn-outline">📞 0327-9401671</a>
       <a href="https://github.com/Mujtaba347" target="_blank" rel="noopener" class="btn btn-outline">↗ GitHub</a>
+      <a href="https://linkedin.com/in/mujtaba347" target="_blank" rel="noopener" class="btn btn-outline">↗ LinkedIn</a>
     </div>
     <div class="footer-meta">MUHAMMAD MUJTABA · LAHORE, PAKISTAN · BUILT LAYER BY LAYER</div>
   </div>
